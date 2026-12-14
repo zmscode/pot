@@ -21,12 +21,12 @@ Check: review.
 **P2.** The endless form is `while True` (P2 exception). Bound endless iterators (`itertools.count`, `cycle`, `repeat`, generators) with `itertools.islice(it, LIMIT)`. Queues get a size: `queue.Queue(maxsize=N)`, `asyncio.Queue(maxsize=N)`, `deque(maxlen=N)`; `maxsize=0` is no bound. Fixed worker pools: `ThreadPoolExecutor(max_workers=N)`.
 Check: review.
 
-**P3.** Create each collection in setup (`__init__`, `new`, `init`, `setup`, `build`) with its bound; check `len` before each `append` and raise at the limit. Reuse `bytearray`/`memoryview`; `"".join(parts)` once, not `+=` in a loop. A `tracemalloc` test proves hot paths hold no new memory after setup.
+**P3.** Create each collection in setup (`__init__`, `new`, `init`, `setup`, `build`) with its bound; check `len` before each `append` and raise at the limit. Reuse `bytearray`/`memoryview`; `"".join(parts)` once, not `+=` in a loop. `config/python/test_no_alloc.py` proves hot paths hold no new memory after setup.
 Check: review; the `tracemalloc` test.
 
 **P4.** Check: Ruff `PLR0915` (too many statements) plus review at 60 lines.
 
-**P5.** `assert` is the assertion. Implications are one-line: `if is_leader: assert term > 0`. Assert constant relationships at module level. Prefer types that remove the need: `enum.Enum` over int codes, frozen dataclasses that validate in `__post_init__`.
+**P5.** `assert` is the assertion. Implications are an `if` holding an `assert`: `if is_leader:` then `assert term > 0`. Assert constant relationships at module level. Prefer types that remove the need: `enum.Enum` over int codes, frozen dataclasses that validate in `__post_init__`.
 Check: review.
 
 **P6.** No `global`/`nonlocal` writes, no mutable default arguments, no mutable class attributes.

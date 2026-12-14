@@ -106,12 +106,16 @@ type Mode = "read" | "write";
 ```ts
 // No
 let requests = 0;
-export function handle(): void { requests += 1; }
+export function handle(): void {
+	requests += 1;
+}
 
 // Yes
 export class Server {
 	#requestsCount = 0;
-	handle(): void { this.#requestsCount += 1; }
+	handle(): void {
+		this.#requestsCount += 1;
+	}
 }
 ```
 
@@ -119,7 +123,9 @@ export class Server {
 
 ```ts
 // No
-try { await store.save(record); } catch {}
+try {
+	await store.save(record);
+} catch {}
 store.flush(); // floating promise
 throw "store full";
 

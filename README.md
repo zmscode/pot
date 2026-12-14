@@ -12,7 +12,7 @@ Gerard Holzmann's [Power of Ten](https://spinroot.com/gerard/pdf/P10.pdf), with 
 | `suggestions.md`     | Non-binding advice. Kept short.                                    |
 | `lang/<language>.md` | Each rule in that language, its check commands, the lints for it.  |
 | `examples/<lang>.md` | A no/yes code pair per rule, for reference.                        |
-| `config/<language>/` | Drop-in lint and build config.                                     |
+| `config/<language>/` | Drop-in lint config, no-allocation test, pre-commit hook; Zig `build.zig`. |
 | `SKILL.md`           | The Claude Code skill: `/pot`, `/pot review`, `/pot setup`.        |
 
 ## Install the skill

@@ -1,0 +1,11 @@
+#!/bin/sh
+# pot pre-commit: formatting and the fast lints on what is about to be committed.
+# Install: cp <pot>/config/<language>/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
+# Fix what it reports; never skip it with `git commit --no-verify`.
+set -e
+ruff=ruff
+if [ -x .venv/bin/ruff ]; then
+	ruff=.venv/bin/ruff
+fi
+"$ruff" format --check
+"$ruff" check

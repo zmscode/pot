@@ -91,7 +91,37 @@ There are ten, and only ten. A new idea replaces a rule or goes in `suggestions.
 - All compiler warnings and the strictest practical lint level are on, and clean. Warnings are errors.
 - Tests pass in debug and in the release build that ships (with assertions and overflow checks on).
 - Code that confuses a tool is rewritten until the tool is satisfied.
-- Each behavior change gets tests for: limits (empty, one, full, one past full), each error it can return, and each failure path.
+- Each test says at the top what it checks and how.
+
+Each behavior change gets the tests that apply:
+
+- **Limits:** empty, one, exactly full, one past full, and the longest legal input.
+- **Invalid input:** each error the code can return.
+- **Allocation failure:** setup that allocates more than once fails each allocation in turn, leaking nothing.
+- **Bounded memory:** each hot path in the language's no-allocation test (P3; `config/<language>/`).
+- **Model:** random operations on a data structure, from a printed, replayable seed, compared with a simple model.
+- **Fuzz:** every parser or decoder of outside input. Fuzzing never replaces the limit tests.
+- **Failure paths:** inject each failure (a writer that fails after N bytes, a missing directory, a truncated file) and check what happens next. Setting a state field by hand tests the field, not the path.
+- **Durability:** after a crash, every acknowledged write survived.
+- **Data and structure:** writing a collection out writes every item, and a reload has every item.
+
+## Workflow
+
+**Before writing code**
+
+- Read the code around your change: its limits (`*_max`), error types, assertions and owners. Follow them.
+- **Decide limits and owners first.** Every loop, queue and buffer gets a named maximum, and every resource an owner, before you write it.
+
+**While writing code**
+
+- Write the assertions with the code: what must be true on entry, and what is true on exit.
+- Add a test with each behavior change, including one with invalid input.
+- Run the language's fast check (its formatter and linter) as you go, not only at the end.
+
+**Before you say you're done**
+
+- Run the language's check commands (`lang/<language>.md`). They MUST pass. If you can't run them, say so; never claim they passed.
+- Go through the checklist at the end of this file and write the summary.
 
 ## Exceptions
 

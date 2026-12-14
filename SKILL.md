@@ -29,7 +29,7 @@ path:line: P<n>: <problem>. <fix>.
 
 End with a count per rule. Say nothing about rules with no findings. Run the language's lint commands too and fold their findings in under the rule each enforces. Don't edit unless asked. `--advice` adds findings from `suggestions.md`, marked `S:` instead of `P<n>:`.
 
-**`/pot setup`**: configure the project to enforce the rules. Read `config/<language>/` and merge it into the project's files. **Merge, never overwrite:** keep existing settings, and ask before changing one that conflicts. Then run the check commands from the language file and report what fails; don't fix existing code unless asked.
+**`/pot setup`**: configure the project to enforce the rules. Read `config/<language>/` and merge it into the project's files. **Merge, never overwrite:** keep existing settings, and ask before changing one that conflicts. Copy the language's no-allocation test into the project's tests, with its placeholders replaced by the real hot paths. Offer to install `config/<language>/pre-commit` as `.git/hooks/pre-commit`; don't replace an existing hook without asking. For Zig, offer `config/zig/build.zig` only when the project has no `build.zig`. Then run the check commands from the language file and report what fails; don't fix existing code unless asked.
 
 **`/pot rules [language]`**: print the ten rules, with the language's specifics if named.
 

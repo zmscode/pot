@@ -8,7 +8,7 @@ Config: `config/typescript/` (merge `tsconfig.json` flags, copy `.oxlintrc.json`
 npx tsc --noEmit
 npx oxlint --type-aware
 npx oxfmt --check
-node --throw-deprecation --test
+node --expose-gc --throw-deprecation --test
 ```
 
 Use the project's own `test` script if it has one. An unhandled rejection must fail the tests. Optional: Stryker (mutation), fast-check (property/fuzz).
@@ -21,7 +21,7 @@ Check: review.
 **P2.** The endless forms are `while (true)`, `for (;;)`: P2 exception. Every `setInterval` has its `clearInterval`, owned by the same object. Take at most a limit from generators and `for await` streams; give streams a `highWaterMark`. No `Promise.all` over input-sized arrays: run a fixed pool.
 Check: review.
 
-**P3.** Create each collection in setup (constructors, `init`, `create`, `setup`, `build`) with its bound; check `length` before each `push`. Prefer typed arrays (`Uint8Array`), which can't grow. `subarray` a preallocated buffer; `join` once rather than `+=` in a loop. A test under `--expose-gc` proves hot paths hold no new heap after setup.
+**P3.** Create each collection in setup (constructors, `init`, `create`, `setup`, `build`) with its bound; check `length` before each `push`. Prefer typed arrays (`Uint8Array`), which can't grow. `subarray` a preallocated buffer; `join` once rather than `+=` in a loop. `config/typescript/no_alloc.test.ts`, run under `--expose-gc`, proves hot paths hold no new heap after setup.
 Check: review; the heap test.
 
 **P4.** Check: review (60 lines); oxlint `max-lines-per-function` if enabled.
