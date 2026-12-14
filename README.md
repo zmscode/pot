@@ -20,8 +20,7 @@ Gerard Holzmann's [Power of Ten](https://spinroot.com/gerard/pdf/P10.pdf), with 
 As a Claude Code plugin:
 
 ```bash
-claude plugin marketplace add zmscode/pot
-claude plugin install pot@pot
+claude plugin install pot --marketplace zmscode/pot
 ```
 
 Update later with `claude plugin marketplace update pot && claude plugin update pot@pot`.
