@@ -1,0 +1,67 @@
+# Merge into Cargo.toml. In a workspace, use [workspace.lints.*] in the root and
+# `[lints] workspace = true` in each member. Waive a lint with
+# `#[expect(clippy::name, reason = "P<n> exception: ...")]`, never `#[allow]`.
+
+[lints.rust]
+unsafe_code = "deny"                 # P9: allow in one audited module only
+unused_must_use = "deny"             # P7
+static_mut_refs = "deny"             # P6
+unreachable_pub = "warn"             # P6
+unfulfilled_lint_expectations = "deny"
+missing_debug_implementations = "warn"
+rust_2018_idioms = { level = "warn", priority = -1 }
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }        # P10
+pedantic = { level = "warn", priority = -1 }   # P10
+allow_attributes = "warn"                      # waive with #[expect], not #[allow]
+allow_attributes_without_reason = "warn"
+# P2
+infinite_loop = "warn"
+# P3
+large_stack_arrays = "warn"
+# P4
+too_many_lines = "warn"
+# P6
+shadow_unrelated = "warn"
+# P7
+unwrap_used = "warn"
+expect_used = "warn"
+let_underscore_must_use = "warn"
+let_underscore_untyped = "warn"
+unused_result_ok = "warn"
+map_err_ignore = "warn"
+wildcard_enum_match_arm = "warn"
+arithmetic_side_effects = "warn"
+# P9
+undocumented_unsafe_blocks = "warn"
+multiple_unsafe_ops_per_block = "warn"
+as_conversions = "warn"
+as_underscore = "warn"
+borrowed_box = "warn"
+redundant_allocation = "warn"
+mem_forget = "warn"
+# Leftovers
+todo = "warn"
+unimplemented = "warn"
+dbg_macro = "warn"
+# Pedantic lints that fight these rules
+missing_panics_doc = "allow"
+missing_errors_doc = "allow"
+must_use_candidate = "allow"
+module_name_repetitions = "allow"
+
+# P1: no unwinding. P10: the build that ships keeps its checks.
+[profile.dev]
+panic = "abort"
+
+[profile.release]
+panic = "abort"
+overflow-checks = true
+debug-assertions = true
+
+# `cargo test --profile release-safe`: optimized, checks on, unwinding kept so the
+# test harness can report a failed test.
+[profile.release-safe]
+inherits = "release"
+panic = "unwind"

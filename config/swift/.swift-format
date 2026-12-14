@@ -1,0 +1,24 @@
+{
+	"version": 1,
+	"lineLength": 100,
+	"indentation": { "spaces": 4 },
+	"respectsExistingLineBreaks": true,
+	"lineBreakBeforeEachArgument": false,
+	"indentSwitchCaseLabels": false,
+	"maximumBlankLines": 1,
+	"rules": {
+		"NeverForceUnwrap": true,
+		"NeverUseForceTry": true,
+		"NeverUseImplicitlyUnwrappedOptionals": true,
+		"AlwaysUseLowerCamelCase": true,
+		"TypeNamesShouldBeCapitalized": true,
+		"IdentifiersMustBeASCII": true,
+		"NoAssignmentInExpressions": true,
+		"NoCasesWithOnlyFallthrough": true,
+		"NoLabelsInCasePatterns": true,
+		"AmbiguousTrailingClosureOverload": true,
+		"UseLetInEveryBoundCaseVariable": true,
+		"DoNotUseSemicolons": true,
+		"OneVariableDeclarationPerLine": true
+	}
+}

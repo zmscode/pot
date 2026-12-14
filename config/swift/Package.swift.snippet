@@ -1,0 +1,16 @@
+// Add to each target in Package.swift (swift-tools-version 6.0+):
+//
+//   .target(
+//       name: "MyKit",
+//       swiftSettings: potSwiftSettings
+//   ),
+
+let potSwiftSettings: [SwiftSetting] = [
+	.swiftLanguageMode(.v6),                       // P6/P10: data races are errors
+	.unsafeFlags(["-strict-memory-safety"]),       // P9: marks every unsafe use
+	.unsafeFlags(["-warnings-as-errors"]),         // P10
+]
+
+// `unsafeFlags` blocks a package from being used as a dependency. For a library others
+// depend on, pass the flags on the command line instead:
+//   swift build -Xswiftc -strict-memory-safety -Xswiftc -warnings-as-errors

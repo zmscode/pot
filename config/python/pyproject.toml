@@ -1,0 +1,42 @@
+# Merge into the project's pyproject.toml.
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = [
+	"E", "W", "F",      # pycodestyle, pyflakes
+	"B",                # bugbear: P6 mutable defaults, P7 raise-from
+	"BLE",              # P7: no blind except
+	"S",                # bandit: P8 eval/exec/pickle
+	"ANN",              # P9: no implicit Any
+	"FBT",              # bare bool arguments
+	"N", "A",           # naming, builtin shadowing
+	"PL",               # pylint: P4 size, P6 globals
+	"UP", "RUF",
+	"T10",              # debugger left in
+	"ERA",              # commented-out code
+	"PT", "ARG", "SLF",
+	"SIM115",           # open() without a context manager
+]
+ignore = [
+	"S101",     # P5: assertions are required
+	"S311",     # seeded `random` in tests
+	"PLR2004",  # named limits are not magic values
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S", "ANN", "FBT", "ARG", "SLF", "T20"]
+"**/test_*.py" = ["S", "ANN", "FBT", "ARG", "SLF", "T20"]
+"**/conftest.py" = ["S", "ANN", "FBT", "ARG", "SLF", "T20"]
+
+[tool.ruff.lint.pylint]
+max-statements = 50   # P4: about 60 lines
+
+[tool.mypy]
+strict = true
+warn_unreachable = true
+enable_error_code = ["ignore-without-code", "redundant-expr", "truthy-bool"]
+
+[tool.pytest.ini_options]
+addopts = "-W error"

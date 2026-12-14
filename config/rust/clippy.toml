@@ -1,0 +1,8 @@
+too-many-lines-threshold = 60      # P4
+array-size-threshold = 4096        # P3: no stack arrays over 4 KiB
+max-fn-params-bools = 2
+allow-unwrap-in-tests = true
+allow-expect-in-tests = true
+allow-indexing-slicing-in-tests = true
+allow-print-in-tests = true
+allow-dbg-in-tests = false
