@@ -17,6 +17,17 @@ Gerard Holzmann's [Power of Ten](https://spinroot.com/gerard/pdf/P10.pdf), with 
 
 ## Install the skill
 
+As a Claude Code plugin:
+
+```bash
+claude plugin marketplace add zmscode/pot
+claude plugin install pot@pot
+```
+
+Update later with `claude plugin marketplace update pot && claude plugin update pot@pot`.
+
+Or, from a local clone, symlink it so edits show up at once:
+
 ```bash
 ln -s /Volumes/Code/pot ~/.claude/skills/pot
 ```
