@@ -13,21 +13,23 @@ Ten rules, one file per language. Load only what the task needs.
 - `lang/<language>.md`: how each rule reads in that language, the check commands, the lints that enforce it. Read the one for the code at hand.
 - `examples/<language>.md`: a no/yes code pair per rule. Read when writing code to a rule you're unsure of, or to show the fix in a review.
 - `config/<language>/`: drop-in lint and build config. Read only for `setup`.
+- `report.md`: the report every review ends with. Read it for `/pot review` and for `/pot` with no work in progress.
 - `suggestions.md`: non-binding advice. Read only for `review --advice` or when asked.
 
 Detect the language from the project: `Cargo.toml` is Rust, `build.zig` is Zig, `pyproject.toml` or `*.py` is Python, `package.json`/`tsconfig.json` is TypeScript, `Package.swift` or `*.xcodeproj` is Swift. Several languages: read each one's file.
 
 ## Commands
 
-**`/pot`** (no argument): apply the rules to the work in progress. Follow `rules.md` and the language file for every line you write or change. Run the language's check commands before saying you're done, and end with the summary format in `rules.md`.
+**`/pot`** (no argument): with work in progress in this conversation, apply the rules to it. Follow `rules.md` and the language file for every line you write or change. Run the language's check commands before saying you're done, and end with the summary format in `rules.md`. With no work in progress, run `/pot review` on the whole project.
 
-**`/pot review [path] [--advice]`**: check code against the rules. Default scope: uncommitted changes, else the path given. Report one line per finding, most severe first:
+**`/pot review [path] [--advice] [--out <file>]`**: check code against the rules. Default scope: uncommitted changes, else the path given, else the whole project.
 
-```
-path:line: P<n>: <problem>. <fix>.
-```
+1. Run every check command in the language file. Record each one's exact command and result; never report a check you didn't run as passing.
+2. Read the code in scope against each rule. Fold lint findings in under the rule each lint enforces.
+3. Find every `P<n> exception:` comment in scope and judge whether its reason holds.
+4. Print the report exactly as `report.md` lays it out: same headings, same order, every finding in its line format.
 
-End with a count per rule. Say nothing about rules with no findings. Run the language's lint commands too and fold their findings in under the rule each enforces. Don't edit unless asked. `--advice` adds findings from `suggestions.md`, marked `S:` instead of `P<n>:`.
+Don't edit code unless asked. `--advice` adds findings from `suggestions.md`. `--out` also writes the report to a file.
 
 **`/pot setup`**: configure the project to enforce the rules. Read `config/<language>/` and merge it into the project's files. **Merge, never overwrite:** keep existing settings, and ask before changing one that conflicts. Copy the language's no-allocation test into the project's tests, with its placeholders replaced by the real hot paths. Offer to install `config/<language>/pre-commit` as `.git/hooks/pre-commit`; don't replace an existing hook without asking. For Zig, offer `config/zig/build.zig` only when the project has no `build.zig`. Then run the check commands from the language file and report what fails; don't fix existing code unless asked.
 

@@ -1,0 +1,87 @@
+# Report format
+
+Every `/pot review` ends with this report, in this order, with these headings. Print it in the reply. Don't add sections, and don't drop a section because it's empty: write "none". With `--out <file>`, also write it to that file.
+
+## Severity
+
+Each finding gets one:
+
+- **high**: can crash, hang, lose or corrupt data, or grow without limit in production. Examples: a force unwrap of outside data, an unbounded queue, recursion on input, a swallowed write error.
+- **medium**: breaks a rule in a way that hides bugs or blocks testing. Examples: an `assert` that should ship, a mutable global, a function over 60 lines, a guessed delay.
+- **low**: breaks a rule with little risk. Examples: a missing named limit on a small fixed loop, a stored closure that could be a protocol, a lint finding.
+
+Sort findings by severity, then by path and line.
+
+## Finding line
+
+```
+- [<severity>] <path>:<line>: <problem>. <fix>.
+```
+
+- The path is relative to the project root. The line is the first line of the problem.
+- One finding per place. A pattern repeated across many places is one finding at its worst place, ending with `(+<n> more: <how to find them>)`, for example `(+14 more: grep -n 'asyncAfter' Sources)`.
+- List at most 15 findings per rule. Fold the rest into the last line as above.
+- Lint output goes under the rule its lint enforces, not in a separate list.
+
+## Template
+
+```markdown
+# pot report: <project name>
+
+**Scope:** <path, "uncommitted changes", or "whole project"> at <short commit hash><, dirty if uncommitted changes>
+**Languages:** <language (lang/<language>.md)>, ...
+**Date:** <YYYY-MM-DD>
+
+## Verdict
+
+**<PASS | FAIL>**: <n> findings (<h> high, <m> medium, <l> low); <k> of <c> checks failing.
+
+PASS only with no high findings and every check passing.
+
+## Checks
+
+| Check | Command | Result |
+|---|---|---|
+| <format | build | test | test release | ...> | `<exact command>` | <pass | fail: <count and first error> | not run: <why>> |
+
+## Summary
+
+| Rule | High | Medium | Low |
+|---|---|---|---|
+| P1 Simple control flow, no recursion | 0 | 0 | 0 |
+| P2 Every loop has a limit | 0 | 0 | 0 |
+| P3 No allocation after setup | 0 | 0 | 0 |
+| P4 Functions of 60 lines or fewer | 0 | 0 | 0 |
+| P5 Assertions | 0 | 0 | 0 |
+| P6 Smallest scope, no mutable globals | 0 | 0 | 0 |
+| P7 Handle every error | 0 | 0 | 0 |
+| P8 No metaprogramming | 0 | 0 | 0 |
+| P9 One level of indirection | 0 | 0 | 0 |
+| P10 Zero warnings, every check | 0 | 0 | 0 |
+| **Total** | 0 | 0 | 0 |
+
+## Findings
+
+### P<n> <rule name>
+
+- [<severity>] <path>:<line>: <problem>. <fix>.
+
+(One section per rule with findings, in rule order. Rules with no findings get no section; the summary table shows their zeros.)
+
+## Exceptions
+
+| Rule | Place | Reason | Sound? |
+|---|---|---|---|
+| P<n> | <path>:<line> | <reason as written> | <yes | no: <why>> |
+
+(Every `P<n> exception:` comment in scope. "none" if there are none.)
+
+## Fix first
+
+1. <the change that removes the most high-severity risk, in one sentence, naming the files>
+2. ...
+
+(At most 5, in the order to do them. A change that unblocks others, such as adding tests or splitting core from UI, comes before the changes it unblocks.)
+```
+
+With `--advice`, add a `## Suggestions` section after `## Exceptions`, one line per finding, `- S: <path>:<line>: <problem>. <fix>.`, at most 15.

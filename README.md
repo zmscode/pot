@@ -9,6 +9,7 @@ Gerard Holzmann's [Power of Ten](https://spinroot.com/gerard/pdf/P10.pdf), with 
 | Path                 | What it is                                                         |
 | -------------------- | ------------------------------------------------------------------ |
 | `rules.md`           | The ten rules, exceptions, the finish checklist. Language-neutral. |
+| `report.md`          | The fixed report format every review ends with.                    |
 | `suggestions.md`     | Non-binding advice. Kept short.                                    |
 | `lang/<language>.md` | Each rule in that language, its check commands, the lints for it.  |
 | `examples/<lang>.md` | A no/yes code pair per rule, for reference.                        |
