@@ -74,7 +74,7 @@ PASS only with no high findings and every check passing.
 |---|---|---|---|
 | P<n> | <path>:<line> | <reason as written> | <yes | no: <why>> |
 
-(Every `P<n> exception:` comment in scope. "none" if there are none.)
+(Every `P<n> exception:` comment in scope. Exceptions with the same rule and the same reason share one row, with every place listed. "none" if there are none.)
 
 ## Fix first
 
