@@ -9,7 +9,7 @@ Gerard Holzmann's [Power of Ten](https://spinroot.com/gerard/pdf/P10.pdf), with 
 | Path                 | What it is                                                         |
 | -------------------- | ------------------------------------------------------------------ |
 | `rules.md`           | The ten rules, exceptions, the finish checklist. Language-neutral. |
-| `report.md`          | The fixed report format every review ends with.                    |
+| `report.md`          | The fixed format of the report every review writes.                |
 | `suggestions.md`     | Non-binding advice. Kept short.                                    |
 | `lang/<language>.md` | Each rule in that language, its check commands, the lints for it.  |
 | `examples/<lang>.md` | A no/yes code pair per rule, for reference.                        |
@@ -31,6 +31,10 @@ Or, from a local clone, symlink it so edits show up at once:
 ```bash
 ln -s /Volumes/Code/pot ~/.claude/skills/pot
 ```
+
+## Review a project
+
+`/pot review` makes several passes over the code (at least three by default), running the lint, build and test commands in each one. It writes the result to `report.md` at the project root, replacing only its own earlier reports. The report says which files were read and what each pass found. Add `report.md` to `.gitignore` to keep it out of commits.
 
 ## Use in a project without the skill
 
