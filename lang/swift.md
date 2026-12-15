@@ -1,6 +1,6 @@
 # Swift
 
-Config: `config/swift/` (copy `.swift-format`; add the build flags to `Package.swift` or the Xcode target). Exception comment: `// P<n> exception: <reason>`.
+Config: `config/swift/` (copy `.swift-format`; add the build flags to `Package.swift` or the Xcode target). Exception comment: `// P<n> exception: <what> MAY <do>, because <why>. <It> MUST <stay true>.` (`rules.md`).
 
 ## Check
 
@@ -9,6 +9,7 @@ swift format lint --strict --recursive .
 swift build -Xswiftc -swift-version -Xswiftc 6 -Xswiftc -strict-memory-safety -Xswiftc -warnings-as-errors
 swift test
 swift test -c release
+python3 <pot>/check_exceptions.py .
 ```
 
 Xcode project with no package: see [Xcode projects](#xcode-projects).

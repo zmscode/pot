@@ -1,6 +1,6 @@
 # Rust
 
-Config: `config/rust/` (merge `Cargo.toml.lints` into `Cargo.toml`, copy `clippy.toml`). Exception comment: `// P<n> exception: <reason>`. Waive a lint with `#[expect(clippy::name, reason = "P<n> exception: ...")]`, never `#[allow]`.
+Config: `config/rust/` (merge `Cargo.toml.lints` into `Cargo.toml`, copy `clippy.toml`). Exception comment: `// P<n> exception: <what> MAY <do>, because <why>. <It> MUST <stay true>.` (`rules.md`). Waive a lint with `#[expect(clippy::name, reason = "P<n> exception: ... MAY ..., because .... ... MUST ....")]`, never `#[allow]`.
 
 ## Check
 
@@ -9,6 +9,7 @@ cargo fmt --check
 cargo clippy --all-targets --all-features -- -D warnings
 cargo test
 cargo test --profile release-safe
+python3 <pot>/check_exceptions.py .
 ```
 
 Optional, where they fit (say which you dropped): `cargo +nightly miri test` (UB in `unsafe`), `cargo hack check --each-feature` (P8), `cargo deny check`, `cargo mutants`, `cargo fuzz`, `cargo kani`.

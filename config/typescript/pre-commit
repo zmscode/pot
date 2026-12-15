@@ -1,6 +1,6 @@
 #!/bin/sh
 # pot pre-commit: formatting and the fast lints on what is about to be committed.
-# Install: cp <pot>/config/<language>/pre-commit .git/hooks/pre-commit && chmod +x .git/hooks/pre-commit
+# Install: cp <pot>/config/<language>/pre-commit <pot>/check_exceptions.py .git/hooks/ && chmod +x .git/hooks/pre-commit
 # Fix what it reports; never skip it with `git commit --no-verify`.
 set -e
 bin=node_modules/.bin
@@ -17,3 +17,7 @@ git diff --cached --name-only -z --diff-filter=ACMR -- \
 	'*.ts' '*.tsx' '*.mts' '*.cts' '*.js' '*.jsx' '*.mjs' '*.cjs' |
 	xargs -0 sh -c '[ "$#" -eq 0 ] || exec "$0" --check -- "$@"' "$oxfmt"
 "$oxlint" --type-aware
+# Exceptions to pot's rules, in the staged files only.
+git diff --cached --name-only -z --diff-filter=ACMR -- \
+	'*.ts' '*.tsx' '*.mts' '*.cts' '*.js' '*.jsx' '*.mjs' '*.cjs' |
+	xargs -0 sh -c '[ "$#" -eq 0 ] || exec python3 "$0" "$@"' "$(dirname "$0")/check_exceptions.py"

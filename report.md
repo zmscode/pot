@@ -32,7 +32,7 @@ Sort findings by severity, then by path and line.
 - **Passes:** one row per pass, in order. "New" counts findings first made in that pass; "dropped" counts earlier ones it disproved.
 - **Checks:** one row per check command in the language file, with its result over all passes. A check that failed in any pass is failing; say in which. A check that wasn't run says so and why; it counts as failing.
 - **Findings:** one section per rule with findings, in rule order. Rules with no findings get no section; the summary table shows their zeros.
-- **Exceptions:** every `P<n> exception:` comment in scope. Exceptions with the same rule and the same reason share one row, with every place listed.
+- **Exceptions:** every `P<n> exception:` comment in scope. Exceptions with the same rule and the same reason share one row, with every place listed. An exception that `check_exceptions.py` rejects is a low finding under its own rule; one whose `MUST` the code breaks is a high one.
 - **Fix first:** at most 5, in the order to do them. A change that unblocks others, such as adding tests or splitting core from UI, comes before the changes it unblocks.
 
 A `|` inside a table cell breaks the table: write `\|`.

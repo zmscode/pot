@@ -125,14 +125,22 @@ Each behavior change gets the tests that apply:
 
 ## Exceptions
 
-When a rule can't be met, say so in the code, on the line or the comment block directly above it:
+When a rule can't be met, the code MUST say so, on the line or in the comment block directly above it:
 
 ```
-// P2 exception: the event loop runs until the process receives SIGTERM.
+// P2 exception: this loop MAY run without a bound, because it is the server's event loop.
+// It MUST return when the process receives SIGTERM.
 ```
 
-- Format: `<comment> P<n> exception: <reason>`. The reason says why the code is still safe; "needed for this to work" is not a reason.
-- File-wide: the same comment at the top of the file, only when the whole file is the exception.
+- **Marker:** the comment starts with `P<n> exception: `, spelt exactly so. One comment, one rule.
+- **Wording:** every exception has three parts, with the key words in capitals:
+  - `MAY`: what this code is allowed to do that the rule forbids.
+  - `because`: why the rule can't be met. "Needed for this to work" is not a reason.
+  - `MUST` or `MUST NOT`: what has to stay true for the code to be safe. Someone changing the code checks their change against it, so name a condition they can check.
+- `MUST`, `MUST NOT`, `SHOULD`, `SHOULD NOT` and `MAY` in capitals mean what [RFC 2119](https://www.rfc-editor.org/rfc/rfc2119) says, and only in capitals ([RFC 8174](https://www.rfc-editor.org/rfc/rfc8174)). Never write `MAY NOT`: it can be read as "might not" or as "must not".
+- File-wide: `P<n> exception (this file): ` near the top of the file, only when the whole file is the exception.
+- A lint waiver (`#[expect]`, `noqa`, `swift-format-ignore` and the like) needs an exception on it, for the rule the lint enforces.
+- `check_exceptions.py` checks all of this, and finds endless loops, lint waivers and some unchecked casts with no exception. It can't tell whether a reason is true, or find every break: those are for review.
 - A proof is not an exception: code that assumes something can't happen (`unreachable`, a discarded error) carries a comment saying what was checked, and where.
 - Never add an exception before trying to meet the rule. List every new one in your summary.
 
@@ -150,6 +158,7 @@ Apply the rules to code you add or change. Don't refactor untouched code to comp
 - [ ] Every function is 60 lines or fewer, with real assertions.
 - [ ] Outside input is checked with errors; every error is handled.
 - [ ] The language's check commands (`lang/<language>.md`) pass, run after your last change.
+- [ ] `check_exceptions.py` passes on the files you changed.
 - [ ] No new exceptions, dependencies or TODOs you haven't listed.
 
 Summary:

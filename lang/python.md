@@ -1,6 +1,6 @@
 # Python
 
-Config: `config/python/pyproject.toml` (merge into the project's). Exception comment: `# P<n> exception: <reason>`.
+Config: `config/python/pyproject.toml` (merge into the project's). Exception comment: `# P<n> exception: <what> MAY <do>, because <why>. <It> MUST <stay true>.` (`rules.md`).
 
 ## Check
 
@@ -9,6 +9,7 @@ ruff format --check
 ruff check
 mypy --strict
 python -X dev -W error -m pytest
+python3 <pot>/check_exceptions.py .
 ```
 
 Never run with `python -O`: it strips `assert`. Optional: `mutmut` (mutation), `hypothesis` or `atheris` (fuzz).

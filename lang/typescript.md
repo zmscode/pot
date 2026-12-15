@@ -1,6 +1,6 @@
 # TypeScript
 
-Config: `config/typescript/` (merge `tsconfig.json` flags, copy `.oxlintrc.json`). Exception comment: `// P<n> exception: <reason>`.
+Config: `config/typescript/` (merge `tsconfig.json` flags, copy `.oxlintrc.json`). Exception comment: `// P<n> exception: <what> MAY <do>, because <why>. <It> MUST <stay true>.` (`rules.md`).
 
 ## Check
 
@@ -9,6 +9,7 @@ npx tsc --noEmit
 npx oxlint --type-aware
 npx oxfmt --check
 node --expose-gc --throw-deprecation --test
+python3 <pot>/check_exceptions.py .
 ```
 
 Use the project's own `test` script if it has one. An unhandled rejection must fail the tests. Optional: Stryker (mutation), fast-check (property/fuzz).

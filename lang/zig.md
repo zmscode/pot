@@ -1,6 +1,6 @@
 # Zig
 
-Config: `config/zig/build.zig`, a drop-in that needs no edits (reads the name from `build.zig.zon`, finds `src/root.zig` and `src/main.zig`, tests in Debug and ReleaseSafe). `zig fmt` has no settings, and the compiler already rejects unused locals and shadowing. Exception comment: `// P<n> exception: <reason>`.
+Config: `config/zig/build.zig`, a drop-in that needs no edits (reads the name from `build.zig.zon`, finds `src/root.zig` and `src/main.zig`, tests in Debug and ReleaseSafe). `zig fmt` has no settings, and the compiler already rejects unused locals and shadowing. Exception comment: `// P<n> exception: <what> MAY <do>, because <why>. <It> MUST <stay true>.` (`rules.md`).
 
 Run `zig version` first. Training data is mostly older Zig; read the std source (`zig env` gives `.std_dir`) before using an API you haven't confirmed.
 
@@ -8,6 +8,7 @@ Run `zig version` first. Training data is mostly older Zig; read the std source 
 
 ```bash
 zig build test    # with pot's build.zig: Debug, ReleaseSafe and zig fmt --check
+python3 <pot>/check_exceptions.py .
 ```
 
 Without pot's `build.zig`: `zig fmt --check .`, `zig build test`, and `zig build test -Doptimize=ReleaseSafe`. Ship `ReleaseSafe`.

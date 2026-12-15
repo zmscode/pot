@@ -5,8 +5,8 @@
 //! only them.
 #![expect(
 	unsafe_code,
-	reason = "P9 exception: a global allocator must implement the unsafe `GlobalAlloc` trait; \
-	this one only counts calls and forwards to the system allocator"
+	reason = "P9 exception: this file MAY use `unsafe`, because `GlobalAlloc` is an unsafe trait. \
+	The allocator MUST only count calls and forward them unchanged to `System`"
 )]
 
 use std::alloc::{GlobalAlloc, Layout, System};
