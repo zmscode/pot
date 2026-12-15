@@ -1,11 +1,11 @@
 {
-  "name": "pot",
-  "owner": { "name": "zmscode" },
-  "plugins": [
-    {
-      "name": "pot",
-      "source": "./",
-      "description": "Power of Ten rules for safety-critical code in Rust, Zig, Python, TypeScript and Swift."
-    }
-  ]
+	"name": "pot",
+	"owner": { "name": "zmscode" },
+	"plugins": [
+		{
+			"name": "pot",
+			"source": "./",
+			"description": "Power of Ten rules for safety-critical code in Rust, Zig, Python, TypeScript and Swift."
+		}
+	]
 }

@@ -23,6 +23,16 @@ Sort findings by severity, then by path and line.
 - List at most 15 findings per rule. Fold the rest into the last line as above.
 - Lint output goes under the rule its lint enforces, not in a separate list.
 
+## Sections
+
+- **Verdict:** PASS only with no high findings and every check passing.
+- **Checks:** one row per check command in the language file. A check that wasn't run says so and why; it counts as failing.
+- **Findings:** one section per rule with findings, in rule order. Rules with no findings get no section; the summary table shows their zeros.
+- **Exceptions:** every `P<n> exception:` comment in scope. Exceptions with the same rule and the same reason share one row, with every place listed.
+- **Fix first:** at most 5, in the order to do them. A change that unblocks others, such as adding tests or splitting core from UI, comes before the changes it unblocks.
+
+A `|` inside a table cell breaks the table: write `\|`.
+
 ## Template
 
 ```markdown
@@ -34,31 +44,29 @@ Sort findings by severity, then by path and line.
 
 ## Verdict
 
-**<PASS | FAIL>**: <n> findings (<h> high, <m> medium, <l> low); <k> of <c> checks failing.
-
-PASS only with no high findings and every check passing.
+**<PASS or FAIL>**: <n> findings (<h> high, <m> medium, <l> low); <k> of <c> checks failing.
 
 ## Checks
 
-| Check | Command | Result |
-|---|---|---|
-| <format | build | test | test release | ...> | `<exact command>` | <pass | fail: <count and first error> | not run: <why>> |
+| Check                                  | Command           | Result                                               |
+| -------------------------------------- | ----------------- | ---------------------------------------------------- |
+| <format, build, test, test release, …> | `<exact command>` | <pass, fail: count and first error, or not run: why> |
 
 ## Summary
 
-| Rule | High | Medium | Low |
-|---|---|---|---|
-| P1 Simple control flow, no recursion | 0 | 0 | 0 |
-| P2 Every loop has a limit | 0 | 0 | 0 |
-| P3 No allocation after setup | 0 | 0 | 0 |
-| P4 Functions of 60 lines or fewer | 0 | 0 | 0 |
-| P5 Assertions | 0 | 0 | 0 |
-| P6 Smallest scope, no mutable globals | 0 | 0 | 0 |
-| P7 Handle every error | 0 | 0 | 0 |
-| P8 No metaprogramming | 0 | 0 | 0 |
-| P9 One level of indirection | 0 | 0 | 0 |
-| P10 Zero warnings, every check | 0 | 0 | 0 |
-| **Total** | 0 | 0 | 0 |
+| Rule                                  | High | Medium | Low |
+| ------------------------------------- | ---- | ------ | --- |
+| P1 Simple control flow, no recursion  | 0    | 0      | 0   |
+| P2 Every loop has a limit             | 0    | 0      | 0   |
+| P3 No allocation after setup          | 0    | 0      | 0   |
+| P4 Functions of 60 lines or fewer     | 0    | 0      | 0   |
+| P5 Assertions                         | 0    | 0      | 0   |
+| P6 Smallest scope, no mutable globals | 0    | 0      | 0   |
+| P7 Handle every error                 | 0    | 0      | 0   |
+| P8 No metaprogramming                 | 0    | 0      | 0   |
+| P9 One level of indirection           | 0    | 0      | 0   |
+| P10 Zero warnings, every check        | 0    | 0      | 0   |
+| **Total**                             | 0    | 0      | 0   |
 
 ## Findings
 
@@ -66,22 +74,16 @@ PASS only with no high findings and every check passing.
 
 - [<severity>] <path>:<line>: <problem>. <fix>.
 
-(One section per rule with findings, in rule order. Rules with no findings get no section; the summary table shows their zeros.)
-
 ## Exceptions
 
-| Rule | Place | Reason | Sound? |
-|---|---|---|---|
-| P<n> | <path>:<line> | <reason as written> | <yes | no: <why>> |
-
-(Every `P<n> exception:` comment in scope. Exceptions with the same rule and the same reason share one row, with every place listed. "none" if there are none.)
+| Rule | Place         | Reason              | Sound?                       |
+| ---- | ------------- | ------------------- | ---------------------------- |
+| P<n> | <path>:<line> | <reason as written> | <yes, partly: why, no: why> |
 
 ## Fix first
 
 1. <the change that removes the most high-severity risk, in one sentence, naming the files>
 2. ...
-
-(At most 5, in the order to do them. A change that unblocks others, such as adding tests or splitting core from UI, comes before the changes it unblocks.)
 ```
 
 With `--advice`, add a `## Suggestions` section after `## Exceptions`, one line per finding, `- S: <path>:<line>: <problem>. <fix>.`, at most 15.

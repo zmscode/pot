@@ -1,8 +1,8 @@
 {
-  "name": "pot",
-  "version": "0.2.1",
-  "description": "Power of Ten rules for safety-critical code in Rust, Zig, Python, TypeScript and Swift.",
-  "author": { "name": "zmscode" },
-  "repository": "https://github.com/zmscode/pot",
-  "skills": ["./"]
+	"name": "pot",
+	"version": "0.2.2",
+	"description": "Power of Ten rules for safety-critical code in Rust, Zig, Python, TypeScript and Swift.",
+	"author": { "name": "zmscode" },
+	"repository": "https://github.com/zmscode/pot",
+	"skills": ["./"]
 }
